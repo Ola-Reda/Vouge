@@ -97,3 +97,93 @@ function emailVailation() {
     }
 }
 
+
+//hero swiper 
+const heroSwiper = new Swiper('.hero-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    loop: true,
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+});
+
+//brand swiper 
+const brandSwiper = new Swiper('.brand-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    loop: true,
+    breakpoints: {
+        768: {
+            slidesPerView: 2,
+        },
+        1024: {
+            slidesPerView: 3,
+        },
+        1280: {
+            slidesPerView: 5,
+        },
+    },
+});
+
+//brand swiper 
+const productsSwiper = new Swiper('.products-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    loop: true,
+    breakpoints: {
+        768: {
+            slidesPerView: 2,
+        },
+        1024: {
+            slidesPerView: 3,
+        },
+        1280: {
+            slidesPerView: 4,
+        },
+    },
+});
+
+
+//home page 
+//NewArrivalProducts
+let categories = [
+    "womens-dresses",
+    "mens-shirts",
+    "tops",
+    "womens-shoes"
+];
+async function getNewArrivalProducts() {
+    let requests = categories.map(async category => {
+        let response = await fetch(`https://dummyjson.com/products/category/${category}`)
+        let data = await response.json()
+        return data.products;
+        
+    })
+    let results = await Promise.all(requests);
+    let allProducts = results.flat() 
+    console.log(allProducts);
+    displayNewArrivalProducts(allProducts)
+}
+getNewArrivalProducts()
+function displayNewArrivalProducts(products) {
+    let box = ''
+    products.map(product => {
+        box += `
+        <div class="swiper-slide">
+            <div class="product shadow-sm rounded p-3">
+                <img src="${product.thumbnail}" class="rounded img-fluid w-100" alt="product-image">
+                <div class="mt-4 d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="product-name fw-semibold mb-1">${product.title}</h6>
+                        <p class="product-category fw-medium m-0">${product.category}</p>
+                    </div>
+                    <span class="product-price fw-bold">${product.price}</span>
+                </div>
+            </div>
+        </div>
+        `
+    })
+    document.querySelector("#newArrivalProducts").innerHTML = box
+}

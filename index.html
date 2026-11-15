@@ -7,6 +7,7 @@
         <link rel="shortcut icon" href="images/shopping-bag.png" type="image/x-icon">
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/all.min.css">
+        <link rel="stylesheet "href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"/>
         <link rel="stylesheet" href="css/style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,13 +34,13 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav m-auto mb-2 mb-lg-0">
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Home</a>
+                                <a class="nav-link" href="index.html">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">About</a>
+                                <a class="nav-link" href="about.html">About</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Products</a>
+                                <a class="nav-link" href="shop.html">Products</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="#">Contact</a>
@@ -51,7 +52,6 @@
                                 <a href="register.html">SignUp</a>
                             </div>
                             <div>
-
                             </div>
                         </div>
                     </div>
@@ -60,55 +60,339 @@
         </header>
         <!--Navbar-->
         <!--hero section-->
-        <main>
+        <main class="d-flex align-items-center">
             <div class="container">
-                <div class="hero-image">
-                    <img src="" alt="">
-                </div>
-                <div class="hero-text">
-                    <h1>Elevate Your Style</h1>
-                    <p>From everyday essentials to statement pieces, discover styles made for every moment.</p>
-                    <a href="">Shop Now</a>
+                <div class="swiper hero-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="row align-items-center">
+                                <div class="col-7 col-md-6">
+                                    <div class="content pt-2">
+                                        <p class="fw-medium">T-shirt / Tops</p>
+                                        <h1 class="fw-bold mb-0 mb-md-3">Summer <br> Value Pack</h1>
+                                        <p class="fw-medium">cool / colorful / comfy</p>
+                                        <a href="" class="rounded fw-bold mb-2">Shop Now</a>
+                                    </div>
+                                </div>
+                                <div class="col-5 col-md-6 align-self-end">
+                                    <div class="images">
+                                        <img src="images/shop-hero.png" alt="image-slide">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="row align-items-center">
+                                <div class="col-7 col-md-6">
+                                    <div class="content pt-2">
+                                        <p class="fw-medium">T-shirt / Tops</p>
+                                        <h1 class="fw-bold mb-0 mb-md-3">Summer <br> Value Pack</h1>
+                                        <p class="fw-medium">cool / colorful / comfy</p>
+                                        <a href="" class="rounded fw-bold mb-2">Shop Now</a>
+                                    </div>
+                                </div>
+                                <div class="col-5 col-md-6 align-self-end">
+                                    <div class="images">
+                                        <img src="images/shop-hero.png" alt="image-slide">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </main>
         <!--hero section-->
-        <!--Featured products section-->
-        <section class="featured-products">
+         <!--section styles-->
+        <section class="styles">
             <div class="container">
-                <div>
-                    <h2>Featured products</h2>
-                    <a href="#">View all products<i class="fa-solid fa-arrow-right-long"></i></a>
-                </div>
-                <div class="row">
-                    <div class="col-md-3">
-                        <div class="product"></div>
+                <div class="row gy-3">
+                    <div class="col-md-6">
+                        <div class="box">
+                            <img src="images/High coziness.png" class="w-100 img-fluid" alt="">
+                            <div class="box-info ps-4">
+                                <span class="fw-bold mb-2">Low Price</span>
+                                <h3>High Coziness</h3>
+                                <p class="mb-4">UP TO 50% OFF</p>
+                                <a href="">Explore Items</a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="product"></div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="product"></div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="product"></div>
+                    <div class="col-md-6">
+                        <div class="box">
+                            <img src="images/Breezy Summer Style.png" class="w-100 img-fluid" alt="">
+                            <div class="box-info ps-4">
+                                <span class="fw-bold mb-2">Beyoung Presents</span>
+                                <h3>Breezy Summer Style</h3>
+                                <p class="mb-4">UP TO 50% OFF</p>
+                                <a href="">Explore Items</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!--Featured products section-->
+        <!--section styles-->
+        <!--New Arrival products section-->
+        <section class="New-Arrival products">
+            <div class="container">
+                <div class="heading">
+                    <h2 class="fw-bold ps-3 m-0">New Arrival</h2>
+                </div>
+                <div class="swiper products-swiper">
+                    <div class="swiper-wrapper" id="newArrivalProducts">
+                        <!-- <div class="swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25.png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25 (1).png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25 (2).png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 swiper-slide">
+                            <div class="product">
+                                <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                                <div class="mt-4 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                        <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                    </div>
+                                    <span class="product-price fw-bold">$123.00</span>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+        <!--New Arrival products section-->
         <!--Categories section-->
         <section class="categories">
             <div class="container">
+                <div class="heading">
+                    <h2 class="fw-bold ps-3 m-0">Big Saving Zone</h2>
+                </div>
                 <div class="row">
-                    <div class="col-md-6"></div>
+                    <div class="col-md-4">
+                        <div class="box">
+                            <img src="images/Hawaiian Shirts.png" class="w-100 img-fluid" alt="Hawaiian Shirts">
+                            <div class="content">
+                                <h3>Hawaiian Shirts</h3>
+                                <p>Dress up in summer vibe</p>
+                                <span>UPTO 50% OFF</span>
+                                <a href="">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box">
+                            <img src="images/Printed T-Shirt.png" class="w-100 img-fluid" alt="Hawaiian Shirts">
+                            <div class="content">
+                                <h3>Hawaiian Shirts</h3>
+                                <p>Dress up in summer vibe</p>
+                                <span>UPTO 50% OFF</span>
+                                <a href="">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box">
+                            <img src="images/Cargo Joggers.png" class="w-100 img-fluid" alt="Hawaiian Shirts">
+                            <div class="content">
+                                <h3>Hawaiian Shirts</h3>
+                                <p>Dress up in summer vibe</p>
+                                <span>UPTO 50% OFF</span>
+                                <a href="">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
                     <div class="col-md-6">
-                        <div class="col-md-3"></div>
-                        <div class="col-md-3"></div>
+                        <div class="box">
+                            <img src="images/Urban Shirts.png" class="w-100 img-fluid" alt="Hawaiian Shirts">
+                            <div class="content">
+                                <h3>Hawaiian Shirts</h3>
+                                <p>Dress up in summer vibe</p>
+                                <span>UPTO 50% OFF</span>
+                                <a href="">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="box">
+                            <img src="images/Oversized T-Shirts.png" class="w-100 img-fluid" alt="Hawaiian Shirts">
+                            <div class="content">
+                                <h3>Hawaiian Shirts</h3>
+                                <p>Dress up in summer vibe</p>
+                                <span>UPTO 50% OFF</span>
+                                <a href="">Shop Now</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+        <!--Categories section-->
+        <!--Fashion section-->
+        <section class="fashion">
+            <div class="container">
+                <div class="box d-flex align-items-center">
+                    <div class="box-info w-50">
+                        <h3>WE MADE YOUR EVERYDAY FASHION BETTER!</h3>
+                        <p>In our journey to improve everyday fashion, euphoria presents EVERYDAY wear range - Comfortable & Affordable fashion 24/7</p>
+                        <a href="">Shop Now</a>
+                    </div>
+                    <div class="box-image w-50">
+                        <img src="images/fashion.png" class="w-100 img-fluid" alt="fashion-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Fashion section-->
+        <!--New Arrival products section-->
+        <!--Featured products section-->
+        <!-- <section class="featured-products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Explore Our Products</h2>
+                    <a href="shop.html" class="d-flex align-items-center">View all products<i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                </div>
+                <div class="row gy-3 product-box">
+                     <div class="col-md-3">
+                        <div class="card">
+                            <img src="images/Rectangle 39.png" class="card-img-top p-2" alt="...">
+                            <div class="card-body p-2 mt-3">
+                                <h5 class="card-title">Full sleeve cover shirt</h5>
+                                <p class="card-text">$ 40.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <img src="images/Rectangle 39.png" class="card-img-top p-2" alt="...">
+                            <div class="card-body p-2 mt-3">
+                                <h5 class="card-title">Full sleeve cover shirt</h5>
+                                <p class="card-text">$ 40.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <img src="images/Rectangle 39.png" class="card-img-top p-2" alt="...">
+                            <div class="card-body p-2 mt-3">
+                                <h5 class="card-title">Full sleeve cover shirt</h5>
+                                <p class="card-text">$ 40.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <img src="images/Rectangle 39.png" class="card-img-top p-2" alt="...">
+                            <div class="card-body p-2 mt-3">
+                                <h5 class="card-title">Full sleeve cover shirt</h5>
+                                <p class="card-text">$ 40.00</p>
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </section> 
+       Featured products section-->
+        <!--Categories section-->
+        <!-- <section class="categories">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="category-box">
+                            <img src="images/pexels-rachel-claire-4846411 1.png" class="w-100 img-fluid" alt="">
+                            <div class="category-info">
+                                <span>casual collection</span>
+                                <h4>street wear.</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dignissim massa diam elementum.</p>
+                                <a href="">shop collection <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row gy-3">
+                            <div class="col-md-12">
+                                <div class="category-box">
+                                    <img src="images/trendest-studio-XZ3EmAIWuz0-unsplash 3.png" class="w-100 img-fluid" alt="">
+                                    <div class="category-info">
+                                        <span>Basic collection</span>
+                                        <h4>Basic shoes.</h4>
+                                        <a href="">shop collection <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="category-box">
+                                    <img src="images/keenan-constance-qLyfyUt1UCw-unsplash 1.png" class="w-100 img-fluid" alt="">
+                                    <div class="category-info">
+                                        <span>best selling product</span>
+                                        <h4>woolen hat.</h4>
+                                        <a href="">shop collection <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
         <!--Categories section-->
         <!--Coupons section-->
         <section class="coupons">
@@ -130,6 +414,317 @@
             </div>
         </section>
         <!--Coupons section-->
+        <!--Categories Men section-->
+        <section class="Categories">
+            <div class="container">
+                <div class="heading">
+                    <h2 class="fw-bold ps-3 m-0">Categories For Men</h2>
+                </div>
+                <div class="row gy-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25.png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (1).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (2).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Categories Men section-->
+        <!--Categories Women section-->
+        <section class="Categories">
+            <div class="container">
+                <div class="heading">
+                    <h2 class="fw-bold ps-3 m-0">Categories For Women</h2>
+                </div>
+                <div class="row gy-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25.png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (1).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (2).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Categories Women section-->
+        <!--Brands section-->
+        <section class="brands text-center">
+            <div class="container">
+                <div class="brand-box p-5">
+                    <div class="mb-4">
+                        <h2 class="fw-bold">Top Brands Deal</h2>
+                        <p class="fs-5">Up To <span>60%</span> off on brands</p>
+                    </div>
+                    <div class="w-75 m-auto">
+                        <div class="swiper brand-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="images/Group 43.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 44.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 46.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 47.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 45.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 43.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 44.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 46.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 47.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="images/Group 45.png" class="w-100 img-fluid" alt="brand-logo">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Brands section-->
+        <!--Products section-->
+        <section class="products">
+            <div class="container">
+                <div class="heading">
+                    <h2 class="fw-bold ps-3 m-0">In The Limelight</h2>
+                </div>
+                <div class="row gy-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25.png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (1).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (2).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="product">
+                            <img src="images/Rectangle 25 (3).png" class="rounded img-fluid w-100" alt="product-image">
+                            <div class="mt-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="product-name fw-semibold mb-1">Black Sweatshirt with ....</h6>
+                                    <p class="product-category fw-medium m-0">Jhanvi’s Brand</p>
+                                </div>
+                                <span class="product-price fw-bold">$123.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Products section-->
+        <!--Footer-->
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="box">
+                            <h3>Need Help</h3>
+                            <ul>
+                                <li><a href="">Contact Us</a></li>
+                                <li><a href="">Track Order</a></li>
+                                <li><a href="">Returns & Refunds</a></li>
+                                <li><a href="">FAQ's</a></li>
+                                <li><a href="">Career</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="box">
+                            <h3>Company</h3>
+                            <ul>
+                                <li><a href="">About Us</a></li>
+                                <li><a href="">euphoria Blog</a></li>
+                                <li><a href="">euphoriastan</a></li>
+                                <li><a href="">Collaboration</a></li>
+                                <li><a href="">Media</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="box">
+                            <h3>More Info</h3>
+                            <ul>
+                                <li><a href="">Term and Conditions</a></li>
+                                <li><a href="">Privacy Policy</a></li>
+                                <li><a href="">Shipping Policy</a></li>
+                                <li><a href="">Sitemap</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="box">
+                            <h3>Location</h3>
+                            <ul>
+                                <li><a href="">support@euphoria.in</a></li>
+                                <li><a href="">Eklingpura Chouraha, Ahmedabad Main Road</a></li>
+                                <li><a href="">(NH 8- Near Mahadev Hotel) Udaipur, India- 313002</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="social-icons">
+                                    <ul class="d-flex align-items-center gap-3">
+                                        <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
+                                        <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                                        <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
+                                        <li><a href=""><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="app-info">
+                                    <h3>Download The App</h3>
+                                    <div class="d-flex gap-3">
+                                        <div>
+                                            <img src="images/app store.png" alt="app-store-logo">
+                                        </div>
+                                        <div>
+                                            <img src="images/google play.png"  alt="google-play-logo">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="copy-rights">
+                            <p class="text-center fw-bold mb-0 border-top pt-4">Copyright © All rights reserved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--Footer-->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
         <script src="js/bootstrap.bundle.min.js"></script>
         <script src="js/script.js"></script>
     </body>
