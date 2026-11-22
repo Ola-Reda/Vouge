@@ -1,20 +1,29 @@
 :root{
     --primary: #6eb3df;
-    --primary-hover: #5AA4D4;
-    --heading: #1A1A1A;
-    --paragraph: #555555;
+    --primary-dark: #5AA4D4;
+    /* --heading: #1A1A1A; */
     --text: #3C4242;
-    --text-secondary: #191919;
+    --text-secondary: #7F7F7F;
+    --subtle-text: #807D7E;
+    --detail-text: #666666;
     --white-text: #ffffff;
     --bg: #FFFFFF;
-    --border: #EAEAEA;
-    --padding-top: 4rem;
-    --padding-bottom: 4rem;
+    --border: #BEBCBD;
+    --padding-top: 6rem;
+    --padding-bottom: 6rem;
 }
 
 ::selection {
     background-color: var(--primary);
     color: var(--white-text);
+}
+
+@font-face {
+    font-family: "Causten";
+    src: url("../webfonts/Causten\ Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -27,8 +36,32 @@
 
 @font-face {
     font-family: "Causten";
+    src: url("../webfonts/Causten\ Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Causten";
     src: url("../webfonts/Causten\ Bold.ttf") format("truetype");
     font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Core Sans C";
+    src: url("../webfonts/CoreSansC-65Bold.woff") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Core Sans C";
+    src: url("../webfonts/CoreSansC-75ExtraBold.woff") format("truetype");
+    font-weight: 900;
     font-style: normal;
     font-display: swap;
 }
@@ -39,6 +72,10 @@ body {
     display: flex;
     flex-direction: column;
     /* overflow: hidden; */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Core Sans C";
 }
 
 a, span {
@@ -68,49 +105,89 @@ ul {
     font-size: 3rem;
 }
 
-.form-box h2 span {
-    color: var(--primary-hover);
+.login-links a {
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    font-size: 1.125rem;
+    text-decoration: none !important;
+}
+
+.divider p {
+    position: relative;
+    color: var(--detail-text);
+    font-size: 1.125rem;
+}
+
+.divider p::before, .divider p::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 2px;
+    background-color: #6666664b;
+    top: 50%;
+}
+
+.divider p::before {
+    left: 0;
+}
+
+.divider p::after {
+    right: 0;
+}
+
+.form-box label {
+    color: var(--text);
 }
 
 .form-control {
     border-color: var(--border);
+    padding-block: 10px;
 }
 
 .form-control:focus {
-    border-color: var(--primary-hover);
+    border-color: var(--primary-dark);
     box-shadow: none !important;
 }
 
-.form-control::placeholder {
-    font-size: .875rem;
+.form-box a {
+    text-decoration: underline;
+    transition: .6s ease-in;
+}
+
+.form-box a:hover {
+    color: var(--primary-dark);
 }
 
 .form-box button {
-    /* width: 100%; */
     background-color: var(--primary);
     color: var(--white-text);
-    font-weight: 600;
+    font-size: 1.125rem;
+    padding: 12px 46px;
     transition: .5s ease-in;
 }
 
 .form-box button:hover {
-    background-color: var(--primary-hover);
+    background-color: var(--primary-dark);
     color: var(--white-text);
+}
+
+.form-box p {
+    color: var(--text);
 }
 
 .form-box p a {
     color: var(--primary);
     transition: .6s ease-in;
 }
- 
-.form-box p a:hover {
-    color: var(--primary-hover);
-    text-decoration: underline;
-}
 
 @media (max-width: 1200px) {
     .form-box h2 {
         font-size: 2rem;
+    }
+
+    .login-links a {
+        font-size: .875rem;
     }
 }
 /*Login/Register*/
@@ -121,7 +198,7 @@ header .upper-header {
 }
 
 header .upper-header p {
-    color: var(--paragraph);
+    color: var(--detail-text);
     font-size: .875rem;
     animation: move 6s linear infinite;
 }
@@ -132,26 +209,28 @@ header .upper-header p {
 }
 /*navbar*/
 .navbar-brand {
-    color: var(--heading) !important;
+    color: var(--text) !important;
     font-weight: bold;
     font-size: 1.875rem;
 }
 
 .tagline {
-    color: #808080;
+    color: var(--text);
     font-size: .875rem;
     font-family: "Raleway", sans-serif;
     letter-spacing: 5%;
 }
 
 .nav-link {
-    color: var(--text-secondary);
+    color: var(--subtle-text);
+    font-size: 1.25rem;
     margin-inline: 0.63rem;
     font-weight: 500;
+    transition: .5s linear;
 }
 
 .nav-link:hover {
-    color: var(--primary-hover);
+    color: var(--text);
 }
 
 .navbar-toggler {
@@ -215,7 +294,7 @@ main p {
     line-height: 36px;
 }
 
-main a {
+/* main a {
     background: var(--bg);
     color: var(--text);
     border: 1px solid transparent;
@@ -229,7 +308,7 @@ main a:hover{
     background: transparent;
     color: var(--white-text);
     border-color: var(--border);
-}
+} */
 
 main img {
     margin-inline-start: auto;
@@ -248,11 +327,11 @@ main img {
         margin-bottom: 0px;
     }
 
-    main a {
+    /* main a {
         padding: 6px 24px;
         font-size: 1rem;
         margin-top: 6px;
-    }
+    } */
 
     main img {
         max-height: 380px;
@@ -265,12 +344,13 @@ main img {
     }
 }
 /*hero*/
-/*section title*/
+/*commpenet*/
 .heading {
     margin-bottom: 30px;
 }
 
 .heading h2 {
+    /* width: fit-content; */
     color: #3C4242;
     position: relative;
 }
@@ -285,8 +365,38 @@ main img {
     width: 6px;
     height: 70%;
     border-radius: 10px;
+    transition: .5s linear;
 }
-/*section title*/
+
+/* .heading h2:hover::before {
+    width: 100%;
+} */
+
+.shop-btn {
+    width: fit-content;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid transparent;
+    padding: 10px 60px;
+    font-size: 1.25rem;
+    margin-top: 30px;
+    transition: .6s linear;
+}
+
+.shop-btn:hover {
+    background: transparent;
+    color: var(--white-text);
+    border-color: var(--border);
+}
+
+@media (max-width: 991px) {
+    .shop-btn {
+        padding: 6px 24px;
+        font-size: 1rem;
+        margin-top: 6px;
+    }
+}
+/*commpenet*/
 /*styles section*/
 .styles {
     padding-top: var(--padding-top);
@@ -297,6 +407,7 @@ main img {
 }
 
 .styles .box-info {
+    width: 50%;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -316,6 +427,18 @@ main img {
     font-size: 1.25rem;
     font-weight: bold;
     text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .styles .box-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 991px) {
+    .styles .box-info h3 {
+        font-size: 1.5rem;
+    }
 }
 /*styles section*/
 /*Products section*/
@@ -351,9 +474,15 @@ main img {
 
 .categories .box .content {
     position: absolute;
+    color: var(--white-text);
+    top: 0;
+}
+
+.categories .box .content h3 {
+    position: absolute;
 }
 /*categories section*/
-/*fashion title*/
+/*fashion section*/
 .fashion {
     padding-top: var(--padding-top);
     padding-bottom: var(--padding-bottom);
@@ -365,8 +494,20 @@ main img {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    color: #fff;
+    border-radius: 14px 0px 0px 14px;
 }
-/*fashion title*/
+
+.fashion .box-info p {
+    font-size: 1.125rem;
+}
+/*fashion section*/
+/*Coupons section*/
+/* .coupons {
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+} */
+/*Coupons section*/
 /*Brands section*/
 .brands .brand-box {
     background-color: #3C4242;
@@ -430,3 +571,35 @@ footer .copy-rights p {
     font-size: 1.125rem;
 }
 /*Footer section*/
+
+
+/***********error page***********/
+.error-box {
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+}
+
+.error-box .box {
+    width: 40%;
+}
+
+.error-box p {
+    color: var(--subtle-text);
+    font-size: 1.25rem;
+}
+
+.error-box a {
+    background-color: var(--primary);
+    color: var(--white-text);
+    font-size: 1.125rem;
+    padding: 12px 50px;
+    border-radius: 12px;
+    transition: .5s linear;
+}
+
+@media (max-width: 991px) {
+    .error-box .box {
+        width: 80%;
+    }
+}
+/***********error page***********/
