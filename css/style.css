@@ -97,8 +97,12 @@ ul {
 }
 /*Login/Register*/
 .authentication-box {
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.05);
-    height: 90vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    /* min-height: 90vh; */
+}
+
+.authentication-box .image-box img {
+    border-radius: .5rem 0 0 .5rem;
 }
 
 .form-box h2 {
@@ -122,7 +126,7 @@ ul {
 .divider p::before, .divider p::after {
     content: "";
     position: absolute;
-    width: 45%;
+    width: 42%;
     height: 2px;
     background-color: #6666664b;
     top: 50%;
@@ -188,6 +192,12 @@ ul {
 
     .login-links a {
         font-size: .875rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .authentication-box {
+        width: 90% !important;
     }
 }
 /*Login/Register*/

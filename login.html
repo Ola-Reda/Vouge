@@ -8,34 +8,31 @@
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/all.min.css">
         <link rel="stylesheet" href="css/style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     </head>
     <body>
-        <section class="authentication-box w-75 m-auto rounded-3 overflow-hidden">
+        <section class="authentication-box w-75 my-auto my-md-4 mx-auto rounded-3">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-6 px-0">
-                        <div class="image-box">
-                            <img src="images/sign-in.png" class="img-fluid w-100" alt="sigin-image">
+                    <div class="col-md-6 px-0 d-none d-md-block">
+                        <div class="image-box h-100">
+                            <img src="images/sign-in.png" class="img-fluid w-100 h-100 object-fit-cover" alt="image">
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-box p-4 text-capitalize">
+                        <form class="form-box p-4 text-capitalize">
                             <h2>Sign In</h2>
                             <div class="my-5 login-links d-flex align-items-center justify-content-center gap-3 flex-column">
-                                <a href="" class="d-flex align-items-center justify-content-center gap-2 rounded-3 w-100">
+                                <a href="#" class="d-flex align-items-center justify-content-center gap-2 rounded-3 w-100">
                                     <img src="images/Google.svg" alt="">
                                     Continue With Google
                                 </a>
-                                <a href="" class="d-flex align-items-center justify-content-center gap-2 rounded-3 w-100">
+                                <a href="#" class="d-flex align-items-center justify-content-center gap-2 rounded-3 w-100">
                                     <img src="images/twitter.svg" alt="twitter-app">
                                     Continue With Twitter
                                 </a>
                             </div>
                             <div class="divider text-center">
-                                <p>OR</p>
+                                <p class="mx-2">OR</p>
                             </div>
                             <div class="mt-5">
                                 <label for="inputEmail" class="form-label">User name or email address</label>
@@ -45,13 +42,13 @@
                                 <label for="inputPassword" class="form-label">Password</label>
                                 <input type="password" class="form-control" id="inputPassword">
                             </div>
-                            <div class="mt-2 text-end">
+                            <div class="mt-2 mb-3 text-end">
                                 <a href="reset-password.html">Forget your password?</a>
                             </div>
-                            <p class="d-none text-danger" id="massage"></p>
-                            <button class="btn mt-3 fw-medium" onclick="login()">Sign In</button>
+                            <p class="d-none text-danger" id="message"></p>
+                            <button type="submit" class="btn mt-3 fw-medium" onclick="login()">Sign In</button>
                             <p class="mt-2">don't have an account? <a href="register.html">Sign up</a></p>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>

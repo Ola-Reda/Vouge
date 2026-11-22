@@ -10,7 +10,7 @@ const name = document.getElementById("inputName")
 const email = document.getElementById("inputEmail")
 const password = document.getElementById("inputPassword")
 const confirmPassword = document.getElementById("inputConfirmPassword")
-const massage = document.getElementById("massage")
+const massage = document.getElementById("message")
 let users = []
 
 if(JSON.parse(localStorage.getItem("userinfo")) != null) {
