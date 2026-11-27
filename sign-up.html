@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Register</title>
+        <title>Sign up</title>
         <link rel="shortcut icon" href="images/shopping-bag.png" type="image/x-icon">
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/all.min.css">
@@ -19,9 +19,9 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <form class="form-box p-4 text-capitalize">
+                        <form class="form-box p-5 text-capitalize">
                             <h2>Sign Up</h2>
-                            <p class="mb-4">Sign up for free to access to in any of our products</p>
+                            <p class="mb-4">Sign up for free to access any of our products</p>
                             <div class="my-5 login-links d-flex align-items-center justify-content-center gap-3 flex-column">
                                 <a href="#" class="d-flex align-items-center justify-content-center gap-2 rounded-3 w-100">
                                     <img src="images/Google.svg" alt="">
@@ -33,23 +33,31 @@
                                 </a>
                             </div>
                             <div class="mb-3">
-                                <label for="inputEmail" class="form-label">User name or email address</label>
+                                <label for="inputName" class="form-label">username</label>
                                 <input type="text" class="form-control" id="inputName">
                             </div>
                             <div class="mb-3">
-                                <label for="inputEmail" class="form-label">User name or email address</label>
+                                <label for="inputEmail" class="form-label">email address</label>
                                 <input type="email" class="form-control" id="inputEmail">
                             </div>
                             <div class="mb-3">
-                                <label for="inputEmail" class="form-label">User name or email address</label>
+                                <label for="inputPassword" class="form-label">password</label>
                                 <input type="password" class="form-control" id="inputPassword">
                             </div>
-                            <div class="mb-3">
-                                <label for="inputEmail" class="form-label">User name or email address</label>
-                                <input type="password" class="form-control" id="inputConfirmPassword">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="Terms">
+                                <label class="form-check-label" for="Terms">
+                                    Agree to our <a href="#">Terms</a> of use and <a href="#">Privacy Policy</a>
+                                </label>
                             </div>
-                            <p class="d-none text-danger" id="massage"></p>
-                            <button type="submit" class="btn mt-3 fw-medium" onclick="register()">Sign Up</button>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="Subscribe">
+                                <label class="form-check-label" for="Subscribe">
+                                    Subscribe to our monthly newsletter
+                                </label>
+                            </div>
+                            <p class="d-none text-danger" id="message"></p>
+                            <button type="submit" class="btn mt-3 fw-medium" onclick="signUp(event)">Sign Up</button>
                             <p class="mt-2">Already have an account? <a href="login.html">log in</a></p>
                         </form>
                     </div>

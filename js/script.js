@@ -6,53 +6,64 @@
 // }
 
 // getData()
-const name = document.getElementById("inputName")
+const userName = document.getElementById("inputName")
 const email = document.getElementById("inputEmail")
 const password = document.getElementById("inputPassword")
+const termsCheck = document.getElementById("Terms")
 const confirmPassword = document.getElementById("inputConfirmPassword")
-const massage = document.getElementById("message")
-let users = []
+const message = document.getElementById("message")
 
-if(JSON.parse(localStorage.getItem("userinfo")) != null) {
-    users = JSON.parse(localStorage.getItem("userinfo"))
-}
-
+let users = JSON.parse(localStorage.getItem("userinfo")) || [];
 
 //register function
-function register() {
-    if(name.value == "" || email.value == "" || password.value == "" || confirmPassword.value == "" ) {
-        massage.innerHTML = "All inputs is required"
-        massage.classList.add("block")
-        massage.classList.remove("d-none")
+function signUp(e) {
+    e.preventDefault();
+    userName.value = userName.value.trim();
+    email.value = email.value.trim().toLowerCase();
+    if(userName.value == "" || email.value == "" || password.value == "" ) {
+        message.innerHTML = "All inputs are required"
+        message.classList.add("block")
+        message.classList.remove("d-none")
     } else {
         //check if email already exist
         for(let i =0; i < users.length; i++) {
             if (email.value == users[i].email) {
-                massage.innerHTML = "Email already exists"
-                massage.classList.add("block")
-                massage.classList.remove("d-none")
+                message.innerHTML = "Email already exists"
+                message.classList.add("block")
+                message.classList.remove("d-none")
                 return false
             }
         }
-        if (!emailVailation()) {
-            massage.innerHTML = "Invalid email";
-            massage.classList.add("block");
-            massage.classList.remove("d-none");
+        if (!nameVailation()) {
+            message.innerHTML = "Username must be 3 to 16 characters: letters, numbers, . _ - only, and it must start and end with a letter or number";
+            message.classList.add("block");
+            message.classList.remove("d-none");
             return;
         }
-        if (password.value != confirmPassword.value) {
-            massage.innerHTML = "password not match";
-            massage.classList.add("block");
-            massage.classList.remove("d-none");
+        if (!emailVailation()) {
+            message.innerHTML = "Enter a valid email, like name@example.com";
+            message.classList.add("block");
+            message.classList.remove("d-none");
+            return;
+        }
+        if (!passwordVailation()) {
+            message.innerHTML = "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and one of these symbols: @ $ ! % * ? &";
+            message.classList.add("block");
+            message.classList.remove("d-none");
+            return;
+        }
+        if (!termsCheck.checked) {
+            message.innerHTML = "You must agree to the terms";
+            message.classList.add("block");
+            message.classList.remove("d-none");
             return;
         }
         let userInfo = {
-            name: name.value,
+            name: userName.value,
             email: email.value,
             password: password.value,
-            confirmPassword: confirmPassword.value,
         }
-        massage.classList.add("d-none")
+        message.classList.add("d-none")
         users.push(userInfo)
         localStorage.setItem("userinfo", JSON.stringify(users))
         console.log(users)
@@ -64,16 +75,16 @@ function register() {
 //login function
 function login() {
     if(email.value == "" || password.value == ""){
-        massage.innerHTML = "All inputs is required"
-        massage.classList.add("block")
-        massage.classList.remove("d-none")
+        message.innerHTML = "All inputs is required"
+        message.classList.add("block")
+        message.classList.remove("d-none")
     }
     else{
         for(let i = 0; i < users.length; i++) {
             if(email.value != users[i].email && password.value != users[i].password) {
-                massage.innerHTML = "incorrect email or password"
-                massage.classList.add("block")
-                massage.classList.remove("d-none")
+                message.innerHTML = "incorrect email or password"
+                message.classList.add("block")
+                message.classList.remove("d-none")
             }else {
                 location.href = "index.html"
             }
@@ -83,9 +94,23 @@ function login() {
 
 
 //vaildation function
+function nameVailation() {
+    var regax = /^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{1,14})[a-zA-Z0-9]$/
+    const name = userName.value
+    if(regax.test(name)){
+        userName.classList.add("is-valid")
+        userName.classList.remove("is-invalid")
+        return true
+    }else {
+        userName.classList.remove("is-valid")
+        userName.classList.add("is-invalid")
+        return false
+    }
+}
+
 function emailVailation() {
     var regax = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-    myEmail = email.value
+    const myEmail = email.value
     if(regax.test(myEmail)){
         email.classList.add("is-valid")
         email.classList.remove("is-invalid")
@@ -98,6 +123,21 @@ function emailVailation() {
 }
 
 
+function passwordVailation() {
+    var regax = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+    const myPassword = password.value
+    if(regax.test(myPassword)){
+        password.classList.add("is-valid")
+        password.classList.remove("is-invalid")
+        return true
+    }else {
+        password.classList.remove("is-valid")
+        password.classList.add("is-invalid")
+        return false
+    }
+}
+
+//home page 
 //hero swiper 
 const heroSwiper = new Swiper('.hero-swiper', {
     slidesPerView: 1,
@@ -146,7 +186,7 @@ const productsSwiper = new Swiper('.products-swiper', {
 });
 
 
-//home page 
+
 //NewArrivalProducts
 let categories = [
     "womens-dresses",
